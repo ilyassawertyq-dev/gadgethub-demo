@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<title>GadgetHub — Demo Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0d141e;--panel:#172332;--panel2:#1d2c3e;--text:#f4f8fc;--muted:#9eb0c3;--blue:#36bdf5;--line:#2b3c50;--green:#57d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;position:sticky;top:0;background:#0d141ef2;backdrop-filter:blur(12px);z-index:3;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:#19364a;display:grid;place-items:center;color:var(--blue);font-size:23px;font-weight:800}.brand b{font-size:20px;letter-spacing:.3px}.sub{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.top{display:flex;align-items:center;justify-content:space-between}.lang{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:8px 11px;color:var(--text)}
+main{padding:16px 16px 92px;max-width:680px;margin:auto}.hero{background:linear-gradient(135deg,#19364a,#172536 60%,#24334b);padding:20px;border-radius:22px;margin:10px 0 20px;overflow:hidden}.eyebrow{color:#8edcff;font-size:11px;letter-spacing:1.3px;font-weight:700}.hero h1{font-size:27px;line-height:1.12;margin:9px 0}.hero p{color:#c1d0df;margin:0 0 15px}.hero .cta{display:inline-block;background:var(--blue);color:#07131d;border:0;padding:11px 15px;border-radius:12px;font-weight:800}
+h2{font-size:18px;margin:22px 0 12px}.search{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:15px;outline:none}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:8px 12px}.chip.active{background:#173c52;border-color:#287ba0;color:#d9f4ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.photo{height:122px;background:linear-gradient(135deg,#26394e,#142130);display:grid;place-items:center;font-size:46px}.info{padding:12px}.tag{color:#83d9ff;font-size:10px;text-transform:uppercase;letter-spacing:1px}.info h3{font-size:14px;margin:5px 0}.desc{font-size:12px;color:var(--muted);min-height:32px}.price{font-weight:800;margin:10px 0}.btn{width:100%;border:0;border-radius:11px;padding:10px;background:var(--blue);color:#07131d;font-weight:800}.outline{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:12px;line-height:1.45;margin:12px 2px}.view{display:none}.view.active{display:block}.item{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px;margin:9px 0;gap:12px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;width:30px;height:30px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111b28f5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:4}.nav{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}.nav strong{display:block;font-size:19px;margin-bottom:3px}.nav.active{color:var(--blue)}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.field{width:100%;margin:7px 0;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">G</div><div><b>GadgetHub</b><div class="sub">TECHNOLOGY STORE</div></div></div><button class="lang" id="langBtn">DE / RU</button></div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow" data-i="eyebrow">SMART TECH • GADGETS • ACCESSORIES</div><h1 data-i="welcome">Технологии ближе.</h1><p data-i="intro">Изучай подборку гаджетов и отмечай товары, которые тебе интересны.</p><button class="cta" onclick="show('shop')" data-i="goShop">Открыть каталог</button></div>
+<h2 data-i="popular">Популярные категории</h2><div class="grid">
+<div class="product"><div class="photo">🎧</div><div class="info"><h3>Audio</h3><div class="desc" data-i="audio">Наушники и звук</div><button class="btn outline" onclick="category('Audio')" data-i="view">Смотреть</button></div></div>
+<div class="product"><div class="photo">🔌</div><div class="info"><h3>Charging</h3><div class="desc" data-i="charging">Кабели и зарядки</div><button class="btn outline" onclick="category('Charging')" data-i="view">Смотреть</button></div></div>
+<div class="product"><div class="photo">📱</div><div class="info"><h3>Mobile</h3><div class="desc" data-i="mobile">Аксессуары для телефона</div><button class="btn outline" onclick="category('Mobile')" data-i="view">Смотреть</button></div></div>
+<div class="product"><div class="photo">⌚</div><div class="info"><h3>Smart Gadgets</h3><div class="desc" data-i="smart">Умные устройства</div><button class="btn outline" onclick="category('Smart Gadgets')" data-i="view">Смотреть</button></div></div>
+</div><p class="note" data-i="demoNote">Демонстрационный каталог: товары и цены условные. Продажи и оплата отключены.</p>
+</section>
+<section id="shop" class="view"><h2 data-i="catalog">Каталог</h2><input id="search" class="search" placeholder="Поиск товаров / Produktsuche"><div class="filters" id="filters"></div><div class="grid" id="products"></div><p class="note" data-i="demoNote">Демонстрационный каталог: товары и цены условные. Продажи и оплата отключены.</p></section>
+<section id="cart" class="view"><h2 data-i="cart">Корзина интереса</h2><div id="cartItems"></div><div class="item"><b data-i="total">Всего</b><b id="total">0,00 €</b></div><button class="btn" onclick="sendInterest()" data-i="send">Отправить список интересов</button><p class="note" data-i="interestNote">Это не заказ и не покупка. Список можно отправить только после подключения бота.</p></section>
+<section id="profile" class="view"><h2 data-i="profile">Профиль</h2><div class="item"><span data-i="language">Язык</span><b id="langLabel">Русский</b></div><div class="item"><span data-i="mode">Режим</span><b data-i="demo">Демо</b></div><p class="note" data-i="profileNote">На этом этапе личные данные не запрашиваются и не сохраняются на сервере.</p></section>
+</main>
+<nav class="bottom"><button class="nav active" data-view="home" onclick="show('home')"><strong>⌂</strong><span data-i="home">Главная</span></button><button class="nav" data-view="shop" onclick="show('shop')"><strong>▦</strong><span data-i="shop">Каталог</span></button><button class="nav" data-view="cart" onclick="show('cart')"><strong>🛒</strong><span data-i="cartNav">Интересы</span></button><button class="nav" data-view="profile" onclick="show('profile')"><strong>♙</strong><span data-i="profileNav">Профиль</span></button></nav>
+<script>
+const products=[
+{id:1,cat:"Audio",emoji:"🎧",name:"Wireless Earbuds",ru:"Беспроводные наушники",de:"Kabellose Kopfhörer",price:29.99,desc:"Bluetooth • Demo"},
+{id:2,cat:"Charging",emoji:"🔌",name:"USB-C Cable",ru:"Кабель USB-C",de:"USB-C-Kabel",price:8.99,desc:"1 m • Demo"},
+{id:3,cat:"Mobile",emoji:"📱",name:"Phone Stand",ru:"Подставка для телефона",de:"Handyhalterung",price:12.50,desc:"Desk accessory • Demo"},
+{id:4,cat:"Smart Gadgets",emoji:"⌚",name:"Smart Watch",ru:"Умные часы",de:"Smartwatch",price:39.99,desc:"Wearable • Demo"},
+{id:5,cat:"Charging",emoji:"🔋",name:"Power Bank",ru:"Внешний аккумулятор",de:"Powerbank",price:24.90,desc:"Portable power • Demo"},
+{id:6,cat:"Mobile",emoji:"🛡️",name:"Phone Case",ru:"Чехол для телефона",de:"Handyhülle",price:9.90,desc:"Everyday protection • Demo"}
+];
+const words={
+ru:{eyebrow:"SMART TECH • GADGETS • ACCESSORIES",welcome:"Технологии ближе.",intro:"Изучай подборку гаджетов и отмечай товары, которые тебе интересны.",goShop:"Открыть каталог",popular:"Популярные категории",audio:"Наушники и звук",charging:"Кабели и зарядки",mobile:"Аксессуары для телефона",smart:"Умные устройства",view:"Смотреть",demoNote:"Демонстрационный каталог: товары и цены условные. Продажи и оплата отключены.",catalog:"Каталог",cart:"Список интереса",total:"Итого (условно)",send:"Поделиться списком интересов",interestNote:"Это не заказ и не покупка. Отправка станет доступна после подключения бота.",profile:"Профиль",language:"Язык",mode:"Режим",demo:"Демо",profileNote:"На этом этапе личные данные не запрашиваются и не сохраняются на сервере.",home:"Главная",shop:"Каталог",cartNav:"Интересы",profileNav:"Профиль",all:"Все",empty:"Пока ничего не добавлено.",added:"Добавлено в список интересов",search:"Поиск товаров"}
+,de:{eyebrow:"SMART TECH • GADGETS • ZUBEHÖR",welcome:"Technik ganz nah.",intro:"Entdecke Gadgets und markiere Produkte, die dich interessieren.",goShop:"Zum Katalog",popular:"Beliebte Kategorien",audio:"Kopfhörer und Audio",charging:"Kabel und Ladegeräte",mobile:"Smartphone-Zubehör",smart:"Smarte Geräte",view:"Ansehen",demoNote:"Demo-Katalog: Produkte und Preise sind beispielhaft. Verkauf und Zahlung sind deaktiviert.",catalog:"Katalog",cart:"Merkliste",total:"Summe (Beispiel)",send:"Interessenliste teilen",interestNote:"Dies ist keine Bestellung und kein Kauf. Teilen wird nach Bot-Anbindung aktiviert.",profile:"Profil",language:"Sprache",mode:"Modus",demo:"Demo",profileNote:"In dieser Version werden keine persönlichen Daten abgefragt oder auf einem Server gespeichert.",home:"Start",shop:"Shop",cartNav:"Merkliste",profileNav:"Profil",all:"Alle",empty:"Noch nichts hinzugefügt.",added:"Zur Merkliste hinzugefügt",search:"Produkte suchen"}
+};
+let lang="ru",cart={},cat="All";
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#0d141e");tg.setBackgroundColor("#0d141e")}catch(e){}}
+function tr(k){return words[lang][k]||k}
+function renderText(){document.querySelectorAll("[data-i]").forEach(el=>el.textContent=tr(el.dataset.i));document.getElementById("langLabel").textContent=lang==="ru"?"Русский":"Deutsch";document.getElementById("langBtn").textContent=lang==="ru"?"RU / DE":"DE / RU";document.getElementById("search").placeholder=tr("search");renderProducts();renderCart()}
+document.getElementById("langBtn").onclick=()=>{lang=lang==="ru"?"de":"ru";renderText()};
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));if(id==="cart")renderCart();if(id==="shop")renderProducts()}
+function category(c){cat=c;show("shop");renderProducts()}
+function renderFilters(){let cats=["All","Audio","Charging","Mobile","Smart Gadgets"];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="chip ${cat===c?'active':''}" onclick="cat='${c}';renderProducts()">${c==="All"?tr("all"):c}</button>`).join("")}
+function renderProducts(){if(!document.getElementById("products"))return;renderFilters();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(cat==="All"||p.cat===cat)&&(`${p.name} ${p.ru} ${p.de} ${p.cat}`).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><div class="info"><div class="tag">${p.cat}</div><h3>${lang==="ru"?p.ru:p.de}</h3><div class="desc">${p.desc}</div><div class="price">${p.price.toFixed(2).replace(".",",")} €*</div><button class="btn" onclick="add(${p.id})">＋ ${lang==="ru"?"Интересно":"Merken"}</button></div></article>`).join("")||`<div class="empty">${tr("empty")}</div>`}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred("light");if(tg?.showToast)tg.showToast({message:tr("added")});}
+function renderCart(){let entries=Object.entries(cart);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,n])=>{let p=products.find(x=>x.id==id);return `<div class="item"><div><b>${lang==="ru"?p.ru:p.de}</b><div class="desc">${p.price.toFixed(2)} €* </div></div><div class="qty"><button onclick="change(${id},-1)">−</button>${n}<button onclick="change(${id},1)">＋</button></div></div>`}).join(""):`<div class="empty">${tr("empty")}</div>`;let sum=entries.reduce((s,[id,n])=>s+products.find(p=>p.id==id).price*n,0);document.getElementById("total").textContent=sum.toFixed(2).replace(".",",")+" €*"}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function sendInterest(){let msg=lang==="ru"?"Это демонстрация: отправка заявок пока не подключена.":"Dies ist eine Demo: Das Senden von Anfragen ist noch nicht aktiviert.";if(tg?.showAlert)tg.showAlert(msg);else alert(msg)}
+document.getElementById("search").addEventListener("input",renderProducts);
+renderText();
+</script>
+</body></html>
